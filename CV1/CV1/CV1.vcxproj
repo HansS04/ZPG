@@ -104,13 +104,13 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>D:\school\3_rocnik\ZPG\Libraries\glm-master;D:\school\3_rocnik\ZPG\Libraries\glfw-3.4.bin.WIN64\lib-vc2022;D:\school\3_rocnik\ZPG\Libraries\glew-2.2.0-win32\glew-2.2.0\include;D:\school\3_rocnik\ZPG\Libraries\glew-2.2.0-win32\glew-2.2.0\lib;D:\school\3_rocnik\ZPG\Libraries\glfw-3.4.bin.WIN64\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>D:\school\3_rocnik\ZPG\Models;D:\school\3_rocnik\ZPG\Libraries\glm-master;D:\school\3_rocnik\ZPG\Libraries\glfw-3.4.bin.WIN64\lib-vc2022;D:\school\3_rocnik\ZPG\Libraries\glew-2.2.0-win32\glew-2.2.0\include;D:\school\3_rocnik\ZPG\Libraries\glew-2.2.0-win32\glew-2.2.0\lib;D:\school\3_rocnik\ZPG\Libraries\glfw-3.4.bin.WIN64\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalDependencies>opengl32.lib;glu32.lib;glfw3.lib;glew32.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>D:\school\3_rocnik\ZPG\Libraries\glew-2.2.0-win32\glew-2.2.0\lib\Release\x64;D:\school\3_rocnik\ZPG\Libraries\glfw-3.4.bin.WIN64\lib-vc2022;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>D:\school\3_rocnik\ZPG\Models;D:\school\3_rocnik\ZPG\Libraries\glew-2.2.0-win32\glew-2.2.0\lib\Release\x64;D:\school\3_rocnik\ZPG\Libraries\glfw-3.4.bin.WIN64\lib-vc2022;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -143,7 +143,6 @@
     <ClInclude Include="Application.h" />
     <ClInclude Include="DrawableObject.h" />
     <ClInclude Include="Model.h" />
-    <ClInclude Include="ModelSettings.h" />
     <ClInclude Include="Scene.h" />
     <ClInclude Include="Shader.h" />
     <ClInclude Include="ShaderProgram.h" />

@@ -1,5 +1,13 @@
 ﻿  Application.cpp
-  Scene.cpp
+D:\school\3_rocnik\ZPG\CV1\CV1\Application.cpp(87,27): warning C4244: inicializování: double se převádí na float; může dojít ke ztrátě dat.
+  DrawableObject.cpp
   main.cpp
+  Model.cpp
+D:\school\3_rocnik\ZPG\CV1\CV1\Model.cpp(5,29): warning C4267: inicializování: Převod z: size_t na: int, může dojít ke ztrátě dat.
+  Scene.cpp
+  Shader.cpp
+  ShaderProgram.cpp
+  Transformation.cpp
   Generování kódu...
+LINK : warning LNK4098: Výchozí knihovna MSVCRT je v konfliktu s použitím jiných knihoven. Použijte /NODEFAULTLIB:library.
   CV1.vcxproj -> D:\school\3_rocnik\ZPG\CV1\x64\Debug\CV1.exe

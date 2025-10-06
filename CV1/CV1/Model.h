@@ -1,6 +1,6 @@
 #pragma once
 #include <GL/glew.h>
-#include <cstddef> // Pro size_t
+#include <cstddef>
 
 class Model {
 private:

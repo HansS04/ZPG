@@ -1,24 +1,27 @@
-#include "Model.h"
+ï»¿#include "Model.h"
 #include <iostream>
 
 Model::Model(const float* points, size_t size, GLint mode)
-    : gleumMode(mode), count(size / sizeof(float) / 3) // Pøedpokládáme 3 složky (x, y, z) na vrchol
+    : gleumMode(mode), count(size / sizeof(float) / 6)
 {
-    // 1. VBO
     glGenBuffers(1, &vbo);
     glBindBuffer(GL_ARRAY_BUFFER, vbo);
     glBufferData(GL_ARRAY_BUFFER, size, points, GL_STATIC_DRAW);
 
-    // 2. VAO
     glGenVertexArrays(1, &vao);
     glBindVertexArray(vao);
-    glEnableVertexAttribArray(0);
     glBindBuffer(GL_ARRAY_BUFFER, vbo);
-    // Atribut 0: 3 floaty (vec3), bez mezery
-    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 0, NULL);
 
-    glBindVertexArray(0); // Odvázání VAO
-    glBindBuffer(GL_ARRAY_BUFFER, 0); // Odvázání VBO
+    int stride = 6 * sizeof(float);
+
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, stride, (GLvoid*)0);
+
+    glEnableVertexAttribArray(1);
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, stride, (GLvoid*)(3 * sizeof(float)));
+
+    glBindVertexArray(0);
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
 }
 
 Model::~Model() {

@@ -2,14 +2,12 @@
 #include <memory>
 #include <glm/glm.hpp>
 
-#include "Model.h"          // <-- PØIDAT: Vyžadováno pro std::unique_ptr<Model>
-#include "ShaderProgram.h"  // <-- PØIDAT: Vyžadováno pro std::shared_ptr<ShaderProgram>
-#include "Transformation.h" // <-- PØIDAT: Vyžadováno pro std::unique_ptr<Transformation>
-
+#include "Model.h"          
+#include "ShaderProgram.h"  
+#include "Transformation.h"
 
 class Model;
 class ShaderProgram;
-class Transformation;
 
 class DrawableObject {
 private:
@@ -20,7 +18,7 @@ private:
 
 public:
     DrawableObject(std::unique_ptr<Model> m, std::shared_ptr<ShaderProgram> s);
-    void draw(const glm::mat4& viewProj) const;
+    void draw(const glm::mat4& view, const glm::mat4& projection) const;
     Transformation& getTransformation();
 
     void setColor(const glm::vec4& c) { color = c; }
