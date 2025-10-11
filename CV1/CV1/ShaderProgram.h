@@ -3,24 +3,38 @@
 #include <string>
 #include <memory>
 #include <glm/glm.hpp>
+#include "ICameraObserver.h" 
 
 class Shader;
+class Camera;
 
-class ShaderProgram {
+class ShaderProgram : public ICameraObserver {
 private:
     GLuint ID;
     std::unique_ptr<Shader> vs, fs;
+
+    // Cache pro matice
+    glm::mat4 cachedViewMatrix;
+    glm::mat4 cachedProjectionMatrix;
 
 private:
     void checkLinkErrors();
     GLint getUniformLocation(const std::string& name) const;
 
 public:
-    ShaderProgram(const std::string& vsSource, const std::string& fsSource);
+    ShaderProgram(Shader& vs, Shader& fs);
     ~ShaderProgram();
+
+    // Implementace z ICameraObserver
+    void update(Camera* cam) override;
 
     void use() const;
 
     void setMat4(const std::string& name, const glm::mat4& mat) const;
     void setVec4(const std::string& name, const glm::vec4& vec) const;
+
+    // Gettery pro DrawableObject
+    const glm::mat4& getViewMatrix() const { return cachedViewMatrix; }
+    const glm::mat4& getProjectionMatrix() const { return cachedProjectionMatrix; }
 };
+

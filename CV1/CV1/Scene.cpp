@@ -3,29 +3,74 @@
 #include "ShaderProgram.h"
 #include "Model.h"
 #include "Transformation.h"
+#include "Camera.h"
+#include "CameraController.h" 
+#include "Shader.h" 
 #include <iostream>
 #include <glm/gtc/matrix_transform.hpp>
 #include <cmath>
+#include <stdexcept>
 
 extern float rotationSpeed;
 extern float rotationAngle;
 extern bool direction;
 
 Scene::Scene()
-    : projection(glm::perspective(glm::radians(45.0f), 4.0f / 3.0f, 0.01f, 100.0f)),
-    view(glm::lookAt(glm::vec3(0, 5, 10), glm::vec3(0, 0, 0), glm::vec3(0, 1, 0)))
 {
 }
 
 void Scene::createShaders(const std::string& vsSource, const std::string& fsSource) {
-    colorShaderProgram = std::make_shared<ShaderProgram>(vsSource, fsSource);
+    // Krok 1: Vytvoøení instancí Vertex a Fragment Shaderu (Doèasné objekty)
+    Shader vs(vsSource.c_str(), GL_VERTEX_SHADER);
+    Shader fs(fsSource.c_str(), GL_FRAGMENT_SHADER);
+
+    // Krok 2: Inicializace ShaderProgram s referencemi na hotové shadery.
+    // TOTO JE OPRAVA VOLÁNÍ
+    colorShaderProgram = std::make_shared<ShaderProgram>(vs, fs);
+
+
+    int width = 1024, height = 768;
+
+    // Inicializace Modelu a Controlleru
+    camera = std::make_unique<Camera>(glm::vec3(0.0f, 1.0f, 3.0f));
+    cameraController = std::make_unique<CameraController>(*camera);
+
+    if (height > 0) {
+        camera->setAspectRatio((float)width, (float)height);
+    }
+
+    // Registrace Observera
+    camera->attach(colorShaderProgram.get());
+
+    // Vynutí první pøepoèet matic a notifikaci
+    camera->updateMatrices();
+}
+void Scene::addObject(const float* data, size_t size, const glm::vec4& color) {
+    std::unique_ptr<Model> m = std::make_unique<Model>(data, size);
+    std::unique_ptr<DrawableObject> obj = std::make_unique<DrawableObject>(std::move(m), colorShaderProgram);
+    obj->setColor(color);
+    objects.push_back(std::move(obj));
 }
 
-void Scene::addObject(const float* data, size_t size, const glm::vec4& color) {
-    auto model = std::make_unique<Model>(data, size);
-    auto drawable = std::make_unique<DrawableObject>(std::move(model), colorShaderProgram);
-    drawable->setColor(color);
-    objects.push_back(std::move(drawable));
+void Scene::render() const {
+    if (!camera) return;
+
+    for (const auto& obj : objects) {
+        obj->draw(); // Volání draw bez matic
+    }
+}
+
+void Scene::update(float deltaTime, int currentSceneIndex) {
+    // Tìlo metody je prázdné.
+    // Tímto je odstranìna veškerá pùvodní logika pro automatickou rotaci.
+    if (objects.empty()) return;
+
+    // Pokud byste v budoucnu chtìl pøidat animaci,
+    // její logika by se pøidala sem.
+}
+
+DrawableObject* Scene::getFirstObject() {
+    return objects.empty() ? nullptr : objects.front().get();
 }
 
 DrawableObject* Scene::getObject(size_t index) {
@@ -33,39 +78,4 @@ DrawableObject* Scene::getObject(size_t index) {
         return objects[index].get();
     }
     return nullptr;
-}
-
-void Scene::render() const {
-    for (const auto& obj : objects) {
-        obj->draw(view, projection);
-    }
-}
-
-void Scene::update(float deltaTime) {
-    if (objects.size() < 2) return;
-
-    DrawableObject* target = getObject(1);
-    if (!target) return;
-
-    float rotationDelta = rotationSpeed * deltaTime;
-    if (direction) {
-        rotationAngle += rotationDelta;
-    }
-    else {
-        rotationAngle -= rotationDelta;
-    }
-
-    rotationAngle = std::fmod(rotationAngle, 2.0f * glm::pi<float>());
-
-    Transformation& transform = target->getTransformation();
-    transform.reset();
-
-    transform.rotate(rotationAngle, glm::vec3(0.0f, 1.0f, 0.0f));
-
-    transform.scale(glm::vec3(0.5f));
-    transform.translate(glm::vec3(0.0f, 0.0f, -5.0f));
-}
-
-void Scene::clearObjects() {
-    objects.clear();
 }

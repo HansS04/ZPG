@@ -4,6 +4,17 @@
 Model::Model(const float* points, size_t size, GLint mode)
     : gleumMode(mode), count(size / sizeof(float) / 6)
 {
+    // --- KRITICKÁ DIAGNOSTIKA ---
+    if (size == 0 || count == 0) {
+        std::cerr << "!!! CHYBA MODELU: Velikost dat ('size') je nulova, nebo se nepodarilo spocetat vertexy. Model NEBYL NACTEN!" << std::endl;
+        std::cerr << "   Kontrola: Size: " << size << ", Count: " << count << std::endl;
+    }
+    else {
+        std::cout << "Model nahran: Velikost dat (bytu): " << size
+            << ", Pocet vertexu ('count'): " << count << std::endl;
+    }
+    // ----------------------------
+
     glGenBuffers(1, &vbo);
     glBindBuffer(GL_ARRAY_BUFFER, vbo);
     glBufferData(GL_ARRAY_BUFFER, size, points, GL_STATIC_DRAW);

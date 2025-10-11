@@ -1,13 +1,13 @@
 #pragma once
 #include <memory>
 #include <glm/glm.hpp>
-
 #include "Model.h"          
 #include "ShaderProgram.h"  
 #include "Transformation.h"
 
 class Model;
 class ShaderProgram;
+class Transformation;
 
 class DrawableObject {
 private:
@@ -18,7 +18,7 @@ private:
 
 public:
     DrawableObject(std::unique_ptr<Model> m, std::shared_ptr<ShaderProgram> s);
-    void draw(const glm::mat4& view, const glm::mat4& projection) const;
+    void draw() const; // ZMÌNA: draw() BEZ parametrù
     Transformation& getTransformation();
 
     void setColor(const glm::vec4& c) { color = c; }

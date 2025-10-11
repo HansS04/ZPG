@@ -1,17 +1,15 @@
 #pragma once
 #include <GL/glew.h>
-#include <string>
-#include <stdexcept>
+#include <stdlib.h>
+#include <stdio.h>
 
-class Shader {
-private:
-    GLuint ID;
-
-private:
-    void checkCompileErrors();
-
+class Shader
+{
 public:
-    Shader(const std::string& source, GLenum type);
-    ~Shader();
-    GLuint getID() const;
+	Shader(const char* shaderSrc, int shaderType);
+	~Shader();
+	void linkShader(GLuint shader_id);
+private:
+	GLuint id;
+	void checkCompileErrors();
 };

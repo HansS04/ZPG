@@ -8,7 +8,8 @@
 #include <vector>
 #include <functional> 
 #include <array>
-
+#include "Scene.h" 
+#include "CameraController.h" 
 #include "Transformation.h"
 
 class Scene;
@@ -27,6 +28,12 @@ private:
     int currentScene = -1;
 
 private:
+    // Stav pro myš
+    bool firstMouse = true;
+    float lastX = 1024.0f / 2.0f;
+    float lastY = 768.0f / 2.0f;
+    bool rightButtonPressed = false;
+
     void setupScenes();
     void loadScene(int index);
 
@@ -36,9 +43,15 @@ private:
     void setupScene3(Scene* scene);
 
 private:
+    void processInput(GLFWwindow* window, float deltaTime);
+
+    // Callback funkce volající Controller
     static void error_callback(int error, const char* description);
     static void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods);
     static void size_callback(GLFWwindow* window, int width, int height);
+    static void cursor_position_callback(GLFWwindow* window, double xpos, double ypos);
+    static void scroll_callback(GLFWwindow* window, double xoffset, double yoffset);
+    static void mouse_button_callback(GLFWwindow* window, int button, int action, int mods);
 
 public:
     static const std::string DEFAULT_VERTEX_SHADER;

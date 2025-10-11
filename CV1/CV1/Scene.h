@@ -5,27 +5,36 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <string>
 #include "DrawableObject.h" 
+#include "Camera.h" 
+#include "CameraController.h" 
 
 class DrawableObject;
 class ShaderProgram;
+class Camera;
+class CameraController;
 
 class Scene {
 private:
     std::vector<std::unique_ptr<DrawableObject>> objects;
     std::shared_ptr<ShaderProgram> colorShaderProgram;
-
-    glm::mat4 projection;
-    glm::mat4 view;
+    std::unique_ptr<Camera> camera;
+    std::unique_ptr<CameraController> cameraController; // NOVÝ ÈLEN
 
 public:
     Scene();
     void createShaders(const std::string& vsSource, const std::string& fsSource);
-
     void addObject(const float* data, size_t size, const glm::vec4& color);
-    void clearObjects();
+    void clearObjects() { objects.clear(); }
+    size_t getObjectCount() const { return objects.size(); }
 
     void render() const;
-    void update(float deltaTime);
+    void update(float deltaTime, int currentSceneIndex = 0);
 
+    DrawableObject* getFirstObject();
     DrawableObject* getObject(size_t index);
+
+    // Gettery pro Application
+    Camera& getCamera() { return *camera; }
+    const Camera& getCamera() const { return *camera; }
+    CameraController& getCameraController() { return *cameraController; }
 };
